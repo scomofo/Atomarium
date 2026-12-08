@@ -6,10 +6,10 @@ particle by particle through the history of atomic models, hydrogen's
 spectrum, radioactive decay and the gold-foil experiment. Each bench pairs a
 short written brief with something you operate yourself.
 
-The course is honest about its models. Where a bench simplifies, the text
+The course is upfront about its models. Where a bench simplifies, the text
 says so: the foil bench states that its sampled trajectories demonstrate
-deflection and do not predict experimental percentages, and the build bench
-refuses to guess a decay mode for nuclide combinations it has no verified
+deflection and don't predict experimental percentages, and the build bench
+won't guess a decay mode for nuclide combinations it has no verified
 record for.
 
 ## The six benches
@@ -18,11 +18,11 @@ record for.
    watch the atom figure respond. Protons set the element (hydrogen through
    calcium, Z 1–20), neutrons set the isotope, electrons set the charge.
    Six presets (hydrogen, carbon, oxygen, sodium, chlorine, calcium) load
-   known atoms. A stability line reports whether the combination is a listed
-   stable isotope, one of the explicitly recorded radioactive cases
-   (argon-37, carbon-14), or outside the bench's verified records — it does
-   not infer decay from neutron counts. The figure draws electron shells
-   from an actual subshell-filling calculation.
+   known atoms. A stability line tells you whether the combination is a
+   listed stable isotope, one of the explicitly recorded radioactive cases
+   (argon-37, carbon-14), or outside the bench's verified records — it
+   doesn't infer decay from neutron counts. The figure draws electron
+   shells from an actual subshell-filling calculation.
 2. **Five models** — Dalton's solid sphere (1803), Thomson's plum pudding
    (1904), Rutherford's nucleus (1911), Bohr's energy rungs (1913) and the
    quantum cloud (1926). Each model gets a sketch, the story behind it, and
@@ -32,12 +32,12 @@ record for.
    on a 50–1600 nm spectrum strip. All 15 transitions are computed from the
    Rydberg relation with the ground-state energy 13.59844 eV. Transitions
    whose photons land off the strip are listed as off-scale with their real
-   wavelengths rather than drawn in the wrong place.
+   wavelengths, rather than drawn in the wrong place.
 4. **Half-life** — A population of 144 atoms decays in real time against a
    6-second bench half-life, plotted as elapsed half-lives pass. Six real
    samples (F-18, Tc-99m, I-131, C-14, Co-60, U-238) show their actual
    half-lives, decay modes, daughters and uses — with the caveat that on
-   this bench U-238 ticks as fast as fluorine, which the universe does not
+   this bench U-238 ticks as fast as fluorine, which the universe doesn't
    allow.
 5. **Gold foil** — Tap to fire alpha particles at a gold nucleus at a chosen
    height and energy. Trajectories are integrated with adaptive
@@ -51,7 +51,7 @@ record for.
 
 ## Progress
 
-The header tracks how many of the six benches you have visited. Course
+The header tracks how many of the six benches you've visited. Course
 state (benches seen, best check score, attempts) persists in the browser's
 localStorage under `atomarium-course` via a Zustand persisted store, and
 can be reset from the course home. Nothing is sent to a server.
@@ -88,13 +88,13 @@ npm ci
 npm run dev   # Vite dev server, port 5173 by default
 ```
 
-Desktop is the target; the layout is responsive but mobile-specific work is
-not a project requirement. Ports are configurable without editing code:
+Desktop is the target; the layout is responsive, but mobile-specific work
+isn't a project requirement. Ports are configurable without editing code:
 `PORT` takes precedence, then `DEV_PORT` (dev) / `PREVIEW_PORT` (preview),
 then a `--port` flag passed through npm, e.g.
-`npm run dev -- --port 5300`. An explicitly requested port that is occupied
-fails clearly; otherwise the launcher picks the next available port.
-`startup.sh` starts the dev server in the background. See
+`npm run dev -- --port 5300`. If you ask for a specific port and it's
+occupied, the launcher fails clearly; otherwise it picks the next available
+port. `startup.sh` starts the dev server in the background. See
 `docs/dev-launcher.md` for the shared launch contract.
 
 Other scripts:
@@ -116,7 +116,7 @@ shell, which switches between home and the six benches in client state —
 there are no per-bench URLs.
 
 The repository also carries the Grok App Builder scaffold it was exported
-from, which the course itself does not use at runtime (the curriculum runs
+from. The course itself doesn't use it at runtime (the curriculum runs
 without a database):
 
 - `src/lib/auth/` — Better Auth wiring (email/password and Grok sign-in),
@@ -170,8 +170,8 @@ pins the science the benches teach:
 behind these tests: the neutron-count heuristic was replaced with explicit
 records, the drawn-radius foil collision was replaced with the Verlet
 integrator, and out-of-range infrared photons were taken off the strip.
-`npm test` additionally runs the scaffold suites under `scripts/` and the
+`npm test` also runs the scaffold suites under `scripts/` and the
 app-data/auth TypeScript tests. The `Dev launcher` GitHub Actions workflow
 runs the launcher-focused tests on Linux and native Windows.
 
-Exported from a Grok App Builder project.
+This project started as a Grok App Builder export.
