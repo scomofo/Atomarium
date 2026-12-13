@@ -60,3 +60,13 @@ test("neutral calcium filling has twenty electrons and expected shells", () => {
   );
   assert.deepEqual(perN.slice(1), [2, 8, 8, 2]);
 });
+
+test("p electrons occupy separate orbitals before pairing", () => {
+  const occupancy = (electrons) => configuration(electrons).fills.find(
+    (subshell) => subshell.n === 2 && subshell.l === "p",
+  ).orbitals;
+  assert.deepEqual(occupancy(6), [1, 1, 0], "carbon");
+  assert.deepEqual(occupancy(7), [1, 1, 1], "nitrogen");
+  assert.deepEqual(occupancy(8), [2, 1, 1], "oxygen");
+  assert.deepEqual(occupancy(10), [2, 2, 2], "neon");
+});
